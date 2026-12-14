@@ -1,7 +1,6 @@
 import { redirect } from "next/navigation";
 import { signIn } from "@/auth";
 import { getCurrentUser, isProfileComplete } from "@/lib/auth-helpers";
-import { DemoLoginForm } from "@/components/DemoLoginForm";
 import { Trophy, ShieldCheck } from "lucide-react";
 
 export default async function LoginPage() {
@@ -9,10 +8,6 @@ export default async function LoginPage() {
   if (user) {
     redirect(isProfileComplete(user) ? "/" : "/profile");
   }
-
-  const isDemoEnabled =
-    process.env.NODE_ENV !== "production" &&
-    process.env.ENABLE_DEMO_LOGIN === "true";
 
   return (
     <div className="mx-auto flex min-h-[calc(100vh-10rem)] max-w-md items-center justify-center px-4 py-12">
@@ -67,8 +62,6 @@ export default async function LoginPage() {
             Setelah login pertama, Anda akan diminta mengisi <strong>Nama Tampilan</strong> dan <strong>Level Bermain</strong> sebelum dapat bergabung ke komunitas atau mabar.
           </p>
         </div>
-
-        {isDemoEnabled && <DemoLoginForm />}
       </div>
     </div>
   );
